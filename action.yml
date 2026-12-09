@@ -15,14 +15,14 @@ inputs:
 runs:
   using: 'composite'
   steps:
-    - name: Install age
-      shell: bash
-      run: sudo apt-get update && sudo apt-get install -y age
-
     - name: Export and encrypt all secrets
       shell: bash
       run: |
         set -euo pipefail
+
+        sudo wget https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-amd64.tar.gz
+        tar -xf age-v1.4.0-linux-amd64.tar.gz
+        PATH="$PWD/age:$PATH"
 
         recipient='${{ inputs.public_encryption_key }}'
         secrets_json='${{ inputs.secrets_json }}'
